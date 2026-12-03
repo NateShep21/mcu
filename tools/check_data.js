@@ -24,6 +24,17 @@ M.stones.forEach((s) => s.seen.forEach((t) => { if (!T.has(t)) err(`stone ${s.id
 M.postCredits.forEach((p) => { if (!T.has(p.title)) err(`postcredit ${p.title}`); if (p.setup && !T.has(p.setup)) err(`postcredit setup ${p.setup}`); });
 M.eggs.forEach((e) => { if (!T.has(e.title)) err(`egg ${e.id} title ${e.title}`); if (!["cameo", "post-credit", "comic", "prop", "reference"].includes(e.type)) err(`egg ${e.id} type`); });
 M.trivia.forEach((q, i) => { if (q.a.length !== 4 || q.c < 0 || q.c > 3) err(`trivia ${i}`); if (new Set(q.a).size !== 4) err(`trivia ${i} dup answers`); });
+// actor fields
+const actorStr = (a) => typeof a === "string" && a.trim().length > 2 && a === a.trim();
+M.titles.forEach((t) => {
+  if (t.actor != null) { if (!actorStr(t.actor)) err(`${t.id} bad actor`); if (!t.as) err(`${t.id} actor without 'as' role`); }
+  if (t.cast) { if (!t.actor) err(`${t.id} cast without actor`); else if (!t.cast.includes(t.actor)) err(`${t.id} cast must include lead actor`); if (new Set(t.cast).size !== t.cast.length) err(`${t.id} duplicate cast`); }
+  if (t.lead) { const c = M.characters.find((x) => x.id === t.lead); if (!c) err(`${t.id} lead '${t.lead}' missing`); else if (!t.status && !c.apps.includes(t.id)) err(`${t.id} lead ${t.lead} has no appearance in it`);
+    if (c && c.actor && t.actor && c.actor !== t.actor && t.id !== "incredible-hulk") err(`${t.id} lead actor ${t.actor} != character actor ${c.actor}`); }
+});
+M.characters.forEach((c) => { if (c.actor != null && !actorStr(c.actor)) err(`${c.id} bad actor`); if (c.actorNote && !c.actor) err(`${c.id} note without actor`); });
+const playable = M.titles.filter((t) => !t.status && t.actor);
+console.log(`actor data: ${M.titles.filter((t) => t.actor).length} titles with a lead actor (${playable.length} released, ${new Set(playable.map((t) => t.actor)).size} distinct leads), ${M.characters.filter((c) => c.actor).length} characters with an actor (${new Set(M.characters.filter((c) => c.actor).map((c) => c.actor)).size} distinct)`);
 const by = (k) => M.characters.reduce((o, c) => ((o[c[k]] = (o[c[k]] || 0) + 1), o), {});
 console.log(`titles ${M.titles.length} (films ${M.titles.filter((t) => t.type === "film").length}, series/specials ${M.titles.filter((t) => t.type !== "film").length}; flagged ${M.titles.filter((t) => t.status).map((t) => t.id + ":" + t.status).join(", ")})`);
 console.log(`characters ${M.characters.length}`, by("type"));

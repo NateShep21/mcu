@@ -23,7 +23,7 @@
       if (state.type && c.type !== state.type) return false;
       if (state.phase && String(U.phaseOf(c.first)) !== state.phase) return false;
       if (state.team && !c.teams.includes(state.team)) return false;
-      if (state.q) { const hay = (c.name + " " + c.real + " " + c.powers + " " + c.affil).toLowerCase(); if (!hay.includes(state.q)) return false; }
+      if (state.q) { const hay = (c.name + " " + c.real + " " + c.powers + " " + c.affil + " " + (c.actor || "")).toLowerCase(); if (!hay.includes(state.q)) return false; }
       return true;
     });
     U.$("#rosterCount").textContent = `${list.length} of ${M.characters.length} files`;

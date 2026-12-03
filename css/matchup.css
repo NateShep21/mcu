@@ -89,3 +89,11 @@
 .mu-board.mem.cols4 { max-width: 620px; margin: 0 auto; }
 .mu-board.mem.cols6 { max-width: 860px; margin: 0 auto; }
 .mu-answers li span:last-child { color: var(--gold2); }
+.mf-actor .ac-ini { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 1rem/1 var(--display); color: #0a1224;
+  background: radial-gradient(circle at 30% 30%, #ffe9a8, var(--gold) 60%, #a77a12); box-shadow: 0 0 0 2px rgba(255, 255, 255, .15), 0 0 12px rgba(232, 177, 48, .35); flex-shrink: 0; }
+.mf-actor .mf-name { font-family: var(--body); font-weight: 600; overflow-wrap: normal; word-break: normal; }
+.mf-tag.as { color: var(--muted); text-transform: none; letter-spacing: .02em; font-size: .7rem; font-family: var(--body); font-weight: 500; }
+.ac-txt { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.qcard .mf-actor { flex-direction: row; } .qcard .ac-txt { align-items: flex-start; }
+@media (max-width: 640px) { .mf-actor .ac-ini { width: 30px; height: 30px; font-size: .8rem; } .mf-tag.as { font-size: .6rem; } }
+@media (max-width: 640px) { .mcard .mf-actor .mf-name { font-size: .7rem; letter-spacing: 0; } }

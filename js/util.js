@@ -119,7 +119,7 @@
           <div>
             <p class="kicker">File #${String(M.characters.indexOf(c) + 1).padStart(3, "0")} · ${U.typeLabel[c.type]}</p>
             <h2 id="modalTitle">${U.esc(c.name)}</h2>
-            <p class="real">Real name: <b>${U.esc(c.real)}</b></p>
+            <p class="real">Real name: <b>${U.esc(c.real)}</b>${c.actor ? `<br>Played by: <b>${U.esc(c.actor)}</b>` : ""}</p>
             <div class="pills">${U.typePill(c.type)}${c.teams.map((x) => `<span class="pill">${U.esc(x)}</span>`).join("")}</div>
           </div>
         </div>
@@ -129,6 +129,7 @@
           <dt>Affiliation</dt><dd>${U.esc(c.affil)}</dd>
         </dl>
         <p class="bio">${U.esc(c.bio)}</p>
+        ${c.actorNote ? `<p class="note">${U.esc(c.actorNote)}</p>` : ""}
         <h3 class="mini-title">Key appearances</h3>
         <div class="chip-row">${c.apps.map(U.titleChip).join("")}</div>
         <h3 class="mini-title">Notable fate</h3>
@@ -149,6 +150,7 @@
         <p class="kicker">Phase ${t.phase} · ${U.titleType[t.type]} · ${U.esc(t.released)}</p>
         <h2 id="modalTitle">${U.esc(t.title)}</h2>
         ${U.statusChip(t)}
+        ${t.actor ? `<p class="real">${t.lead ? "Lead" : "Top-billed"}: <b>${U.esc(t.actor)}</b> as ${U.esc(t.as)}</p>` : ""}
         <p class="bio">${U.esc(t.synopsis)}</p>
         ${t.note ? `<p class="note">${U.esc(t.note)}</p>` : ""}
         ${t.universe ? `<p class="note">Set in ${U.esc(t.universe)}, an alternate universe.</p>` : ""}

@@ -1,6 +1,6 @@
 # MCU Nexus: Unofficial MCU Fan Hub
 
-A static, offline-capable fan site about the Marvel Cinematic Universe: heroes and villains, Phases 1–6, how the films connect, Easter eggs, the **Assemble Match-Up** game and an MCU trivia quiz.
+A static, offline-capable fan site about the Marvel Cinematic Universe: heroes and villains, Phases 1–6, how the films connect, Easter eggs, the **Assemble Match-Up** game (match films to their lead actors, actors to characters) and an MCU trivia quiz.
 
 > Unofficial fan site. Not affiliated with Marvel or Disney. All designs original.
 > There are no official logos, posters, stills or audio. Character emblems are generated monogram badges, and all sound is synthesised with WebAudio.
@@ -15,7 +15,7 @@ To publish, push to GitHub Pages from the repo root (branch `main`). The site us
 ## Structure
 ```
 index.html            single-page shell; hash routes #home #roster #phases #connections #eggs #games
-manifest.json, sw.js  PWA (cache-first, version constant CACHE_NAME = "mcu-v1")
+manifest.json, sw.js  PWA (cache-first, version constant CACHE_NAME = "mcu-v2")
 css/  fonts.css base.css views.css matchup.css
 js/data/  titles.js characters.js connections.js eggs.js trivia.js   <- all content lives here
 js/  util.js (lookups, badges, modal)  audio.js (WebAudio)  home.js roster.js phases.js
@@ -28,8 +28,8 @@ tools/  gen_sw.py (rebuild sw.js precache)  check_data.js (data sanity check)
 
 ## Updating
 1. Edit the data in `js/data/*.js`.
-2. Run `node tools/check_data.js`. It checks for duplicate ids, that every connection, stone, post-credit and egg points to a title that exists, that each first appearance is a real title, and that trivia answers are valid.
-3. Bump the cache version with `python3 tools/gen_sw.py mcu-v2`, then use mcu-v3 and so on for later updates. Installed iPhone apps pick up the update after you close and reopen them.
+2. Run `node tools/check_data.js`. It checks for duplicate ids, that every connection, stone, post-credit and egg points to a title that exists, that each first appearance is a real title, and that trivia answers are valid. It also checks the actor data: a lead actor needs an `as` role, `cast` must include the lead, `lead` must be a real character who appears in the title, and that character's actor must match the title's lead.
+3. Bump the cache version with `python3 tools/gen_sw.py mcu-v3` (the site is on mcu-v2 now), then mcu-v4 and so on for later updates. Installed iPhone apps pick up the update after you close and reopen them.
 
 ## Features
 - **Heroes & Villains:** 106 files, searchable and filterable by side, the phase of first appearance and team. Each dossier covers real name, first appearance, powers, affiliation, bio and key appearances, with the fate hidden behind a spoiler toggle.
@@ -39,12 +39,24 @@ tools/  gen_sw.py (rebuild sw.js precache)  check_data.js (data sanity check)
 - **Assemble Match-Up:** two modes.
   - *Memory Flip:* turn over cards to find pairs. Easy is 4×3, Normal is 4×4 and Hard is 6×4 (4 columns on phones).
   - *Quick Match:* tap an item on the left, then its match on the right, against a timer of 90, 75 or 60 seconds.
-  - There are six categories: First appearance, Powers, Nemesis, Teams, Post-credits and Easter eggs.
-  - Pairs are drawn at random from the data and checked so no answer is ambiguous. For example, in Teams no chosen character belongs to a second team that's on the board.
+  - There are nine categories. **Film → Lead actor** comes first and is the default, followed by Actor → Character, Film → Character, First appearance, Powers, Nemesis, Teams, Post-credits and Easter eggs.
+  - Actor cards are text-only, using an initials disc and the actor's name. In Film → Lead actor the card also shows the role ("as Tony Stark") as a hint.
+  - Ensemble films (The Avengers, Age of Ultron, Civil War, Infinity War, Endgame, The Marvels, Thunderbolts*) use the single top-billed actor.
+  - Only released titles that have a lead actor are used. Titles marked coming soon or check release status are left out.
+  - Pairs are drawn at random from the data and checked so no answer is ambiguous:
+    - Every actor appears at most once per round.
+    - In Film → Lead actor, no actor on the board is also in the listed `cast` of another film on the board. This keeps Hemsworth from being a plausible answer for Endgame when Thor is on the board too.
+    - In Film → Character, no lead character on the board appears in another title on the board.
+    - In Teams, no chosen character belongs to a second team that's on the board.
+  - Every category fills the 12 pairs Hard needs. The menu also checks this, and greys out any difficulty a category can't fill.
   - Scoring: 100 per match, plus 25 for each step of an unbroken streak, plus a time bonus. Quick Match takes 20 off for a miss.
   - Each mode, category and difficulty combination keeps its own best score in localStorage.
   - Ranks run Recruit → S.H.I.E.L.D. Agent → Avenger → Sorcerer Supreme.
   - Built for tap only, so no dragging is needed. Every card is a real button, so Tab, Enter and Space work, and arrow keys move around the memory grid.
+- **Actor data:**
+  - Titles have `actor` (the lead or top-billed actor), `as` (their role), `lead` (the roster id of a solo lead) and, where relevant, `cast`.
+  - Characters have `actor`, plus `actorNote` for recasts and voice roles.
+  - Dossiers and title cards show the actor, and the roster search matches actor names.
 - **MCU Trivia:** 10 random questions from a bank of 40, with ranks.
 - **Hidden secret:** type `assemble` anywhere, enter the Konami code, or tap the logo 5 times.
 

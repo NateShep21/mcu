@@ -12,7 +12,17 @@
   const shortPower = (c) => c.powers.split(/;/)[0].replace(/^(.{0,46}).*$/, (m, a) => (m.length > 46 ? a.replace(/[\s,]+\S*$/, "") + "…" : m));
 
   // Each category returns candidate pairs {id, a:{...face}, b:{...face}} plus a uniqueness key for side B.
+  const playable = (t) => t.status === "released" && t.actor;
   const CATS = {
+    filmActor: { name: "Film → Lead actor", hint: "Match each film or series to the actor who leads it. The role is shown as a hint.", build() {
+      return M.titles.filter(playable).map((t) => ({ id: "fa-" + t.id, a: titleFace(t), b: actorFace(t.actor, t.as), aKey: t.id, bKey: t.actor, cast: t.cast || [t.actor] }));
+    } },
+    actorChar: { name: "Actor → Character", hint: "Match each actor to the character they play.", build() {
+      return M.characters.filter((c) => c.actor).map((c) => ({ id: "ac-" + c.id, a: actorFace(c.actor), b: charFace(c), aKey: c.actor, bKey: c.id }));
+    } },
+    filmChar: { name: "Film → Character", hint: "Match each film or series to its lead character.", build() {
+      return M.titles.filter((t) => playable(t) && t.lead).map((t) => ({ id: "fc-" + t.id, a: titleFace(t), b: charFace(U.char(t.lead)), aKey: t.id, bKey: t.lead, title: t.id }));
+    } },
     first: { name: "First appearance", hint: "Match each character to the title they debuted in.", build() {
       return M.characters.map((c) => ({ id: c.id, a: charFace(c), b: titleFace(U.title(c.first)), bKey: c.first }));
     } },
@@ -41,10 +51,11 @@
     columns: { name: "Quick Match", desc: "Tap a card on the left, then its match on the right, before the timer runs out." } };
   const RANKS = [{ min: 0, name: "Recruit" }, { min: 0.5, name: "S.H.I.E.L.D. Agent" }, { min: 0.72, name: "Avenger" }, { min: 0.88, name: "Sorcerer Supreme" }];
 
+  function actorFace(name, as) { return { kind: "actor", text: name, as }; }
   function charFace(c) { return { kind: "char", id: c.id, text: c.name }; }
   function titleFace(t) { return { kind: "title", id: t.id, text: t.title, phase: t.phase, year: t.year }; }
 
-  const cfg = { mode: "memory", cat: "first", diff: "normal" };
+  const cfg = { mode: "memory", cat: "filmActor", diff: "normal" };
   let R = null, root = null, tick = 0;
 
   // ---------- round generation (unambiguous pairs) ----------
@@ -54,6 +65,13 @@
       if (out.length >= n) break;
       const aKey = p.aKey || p.id;
       if (usedA.has(aKey) || usedB.has(p.bKey) || usedA.has(p.bKey) || usedB.has(aKey)) continue;
+      if (p.cast) { // ensembles: no other actor on the board may also star in this title, and vice versa
+        if (out.some((q) => p.cast.includes(q.bKey) || q.cast.includes(p.bKey))) continue;
+      }
+      if (p.title) { // film -> character: no other chosen lead may appear in this title, and this lead may not appear in a chosen title
+        const inT = (charId, tid) => { const c = U.char(charId); return c.apps.includes(tid); };
+        if (out.some((q) => inT(q.bKey, p.title) || inT(p.bKey, q.title))) continue;
+      }
       if (catId === "team") { // no chosen character may also belong to another chosen team
         if (p.teams.some((t) => t !== p.bKey && teamSet.has(t))) continue;
         if (out.some((q) => q.teams.includes(p.bKey))) continue;
@@ -62,11 +80,17 @@
     }
     return out;
   }
-  global.MatchUpDebug = { makePairs, CATS };
+  const capCache = {};
+  function capacity(catId) { // smallest pair count reached over several random draws, so a difficulty is only offered if it can always be filled
+    if (capCache[catId] == null) { let m = 99; for (let i = 0; i < 40; i++) m = Math.min(m, makePairs(catId, 12).length); capCache[catId] = m; }
+    return capCache[catId];
+  }
+  global.MatchUpDebug = { makePairs, CATS, capacity };
 
   // ---------- rendering helpers ----------
   function face(f, side) {
     if (f.kind === "char") { const c = U.char(f.id); return `<span class="mf mf-char">${U.badge(c, 46)}<span class="mf-name">${U.esc(c.name)}</span></span>`; }
+    if (f.kind === "actor") return `<span class="mf mf-actor"><span class="ac-ini" aria-hidden="true">${U.esc(f.text.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join(""))}</span><span class="ac-txt"><span class="mf-name">${U.esc(f.text)}</span>${f.as ? `<span class="mf-tag as">as ${U.esc(f.as)}</span>` : `<span class="mf-tag">Actor</span>`}</span></span>`;
     if (f.kind === "title") return `<span class="mf mf-title ph${f.phase}"><span class="mf-tag">Phase ${f.phase} · ${f.year}</span><span class="mf-name">${U.esc(f.text)}</span></span>`;
     return `<span class="mf mf-text ${side}"><span class="mf-tag">${U.esc(f.tag)}</span><span class="mf-name">${U.esc(f.text)}</span></span>`;
   }
@@ -76,6 +100,8 @@
   // ---------- menu ----------
   function menu() {
     stopTimer(); R = null;
+    const cap = capacity(cfg.cat);
+    if (DIFF[cfg.diff].pairs[cfg.mode] > cap) cfg.diff = Object.keys(DIFF).filter((k) => DIFF[k].pairs[cfg.mode] <= cap).pop() || "easy";
     const b = bests()[bestKey()];
     root.innerHTML = `<div class="mu-menu">
       <p class="kicker">Recognition training</p><h2>Assemble Match-Up</h2>
@@ -86,7 +112,7 @@
       <div class="chips" role="radiogroup" aria-label="Category">${Object.entries(CATS).map(([k, c]) => `<button role="radio" aria-checked="${cfg.cat === k}" class="chip${cfg.cat === k ? " on" : ""}" data-cat="${k}">${c.name}</button>`).join("")}</div>
       <p class="muted small mu-hint">${CATS[cfg.cat].hint}</p>
       <h3 class="mini-title">Difficulty</h3>
-      <div class="chips" role="radiogroup" aria-label="Difficulty">${Object.entries(DIFF).map(([k, d]) => `<button role="radio" aria-checked="${cfg.diff === k}" class="chip${cfg.diff === k ? " on" : ""}" data-diff="${k}">${d.name} <small>${cfg.mode === "memory" ? d.pairs.memory * 2 + " cards" : d.pairs.columns + " pairs · " + d.time + "s"}</small></button>`).join("")}</div>
+      <div class="chips" role="radiogroup" aria-label="Difficulty">${Object.entries(DIFF).map(([k, d]) => `<button role="radio" aria-checked="${cfg.diff === k}" class="chip${cfg.diff === k ? " on" : ""}" data-diff="${k}"${d.pairs[cfg.mode] > cap ? ` disabled title="Not enough distinct pairs in this category"` : ""}>${d.name} <small>${cfg.mode === "memory" ? d.pairs.memory * 2 + " cards" : d.pairs.columns + " pairs · " + d.time + "s"}</small></button>`).join("")}</div>
       <div class="mu-start"><button class="btn btn-red big" id="muStart">Start round</button><p class="muted small">${b ? `Best for this setup: <b>${b.score.toLocaleString()}</b> (${b.rank})` : "No best score for this setup yet."}</p></div>
     </div>`;
     root.querySelectorAll("[data-mode]").forEach((x) => x.addEventListener("click", () => { cfg.mode = x.dataset.mode; Sfx.play("tick"); menu(); focusSel("[data-mode]"); }));
