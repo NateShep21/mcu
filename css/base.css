@@ -27,7 +27,7 @@ img, svg { max-width: 100%; }
   border-bottom: 1px solid var(--line); }
 .topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--red), var(--gold) 50%, transparent); opacity: .7; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); flex-shrink: 0; }
-.brand-mark { width: 36px; height: 36px; filter: drop-shadow(0 0 8px rgba(232, 177, 48, .35)); }
+.brand-mark { width: 36px; height: 36px; filter: drop-shadow(0 0 8px rgba(200, 16, 46, .45)); }
 .brand-text { font: 500 1.35rem/1 var(--display); letter-spacing: .12em; }
 .brand-text b { color: var(--red2); font-weight: 700; }
 .main-nav { display: flex; gap: 4px; margin-left: auto; }
