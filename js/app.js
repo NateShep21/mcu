@@ -1,9 +1,9 @@
-/* Router + boot. Hash routes: #home #roster #phases #connections #eggs[?title=id] #games */
+/* Router + boot. Hash routes: #home #roster #phases #connections #eggs[?title=id] #bts[?title=id] #games */
 (function (global) {
   const U = global.U;
-  const VIEWS = ["home", "roster", "phases", "connections", "eggs", "games"];
+  const VIEWS = ["home", "roster", "phases", "connections", "eggs", "bts", "games"];
   const inited = {};
-  const INIT = { home: () => Home.init(), roster: () => Roster.init(), phases: () => Phases.init(), connections: () => Connections.init(), eggs: () => Eggs.init(),
+  const INIT = { home: () => Home.init(), roster: () => Roster.init(), phases: () => Phases.init(), connections: () => Connections.init(), eggs: () => Eggs.init(), bts: () => Backstage.init(),
     games: () => { MatchUp.init(); Trivia.init(); } };
   let gameTabs = null;
 
@@ -18,6 +18,7 @@
     document.body.dataset.view = view;
     closeNav();
     if (view === "eggs" && qs) { const p = new URLSearchParams(qs); Eggs.setTitle(p.get("title")); }
+    if (view === "bts" && qs) { const p = new URLSearchParams(qs); Backstage.setTitle(p.get("title")); }
     global.scrollTo(0, 0);
     const h = U.$("#view-" + view + " h1"); if (h && document.activeElement && document.activeElement !== document.body) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   }

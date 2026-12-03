@@ -38,6 +38,7 @@
       <a href="#phases" data-nav="phases">Phases</a>
       <a href="#connections" data-nav="connections">Connections</a>
       <a href="#eggs" data-nav="eggs">Easter Eggs</a>
+      <a href="#bts" data-nav="bts">Behind the Scenes</a>
       <a href="#games" data-nav="games">Actor Match-Up</a>
     </nav>
     <button class="icon-btn sound-btn" id="soundBtn" aria-pressed="true" aria-label="Sound on" title="Toggle sound">
@@ -57,7 +58,7 @@
         <div class="hero-copy">
           <p class="kicker">Tactical fan archive // clearance: everyone</p>
           <h1 id="homeTitle" class="hero-title"><span class="t1">MCU</span> <span class="t2">NEXUS</span></h1>
-          <p class="hero-sub">Heroes, villains, every phase, the threads that tie the films together, Easter eggs, a films-and-actors Match-Up game and trivia, all in one HQ.</p>
+          <p class="hero-sub">Heroes, villains, every phase, the threads that tie the films together, Easter eggs, behind-the-scenes production files, a films-and-actors Match-Up game and trivia, all in one HQ.</p>
           <div class="hero-cta">
             <a class="btn btn-red" href="#roster">Open the roster</a>
             <a class="btn btn-ghost" href="#games">Play Actor Match-Up</a>
@@ -144,6 +145,31 @@
       <div class="egg-grid" id="eggGrid"></div>
     </section>
 
+    <!-- BEHIND THE SCENES -->
+    <section id="view-bts" class="view" data-view="bts" aria-labelledby="btsTitleH" hidden>
+      <header class="view-head">
+        <p class="kicker">Production files</p>
+        <h1 id="btsTitleH" class="section-title">Behind the Scenes</h1>
+        <p class="lede muted">Costume designers, VFX and previs studios and key crew across every project. Open any title or character for its production notes.</p>
+      </header>
+      <div class="bts-stats" id="btsStats"></div>
+      <div class="toolbar" role="search">
+        <label class="field grow"><span class="sr-only">Search crew and studios</span>
+          <input type="search" id="btsSearch" placeholder="Search names, studios or titles…" autocomplete="off">
+        </label>
+        <label class="field"><span class="lbl">Phase</span>
+          <select id="btsPhase"><option value="">All phases</option><option value="1">Phase 1</option><option value="2">Phase 2</option><option value="3">Phase 3</option><option value="4">Phase 4</option><option value="5">Phase 5</option><option value="6">Phase 6</option></select>
+        </label>
+        <label class="field"><span class="lbl">Project</span>
+          <select id="btsTitle"><option value="">All projects</option></select>
+        </label>
+        <div class="chips" id="btsRole" role="group" aria-label="Filter by role"></div>
+      </div>
+      <div id="btsProject"></div>
+      <p class="result-count" id="btsCount" aria-live="polite"></p>
+      <div class="crew-grid" id="btsGrid"></div>
+    </section>
+
     <!-- GAMES -->
     <section id="view-games" class="view" data-view="games" aria-labelledby="gamesTitle" hidden>
       <header class="view-head">
@@ -192,6 +218,7 @@
   <script src="js/data/connections.js"></script>
   <script src="js/data/eggs.js"></script>
   <script src="js/data/trivia.js"></script>
+  <script src="js/data/bts.js"></script>
   <script src="js/util.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/home.js"></script>
@@ -199,6 +226,7 @@
   <script src="js/phases.js"></script>
   <script src="js/connections.js"></script>
   <script src="js/eggs.js"></script>
+  <script src="js/backstage.js"></script>
   <script src="js/trivia.js"></script>
   <script src="js/matchup.js"></script>
   <script src="js/secret.js"></script>

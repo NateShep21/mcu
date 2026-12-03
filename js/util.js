@@ -15,6 +15,54 @@
   U.phaseOf = (id) => (U.titleById[id] ? U.titleById[id].phase : null);
   U.typeLabel = { hero: "Hero", villain: "Villain", anti: "Anti-hero" };
   U.titleType = { film: "Film", series: "Series", special: "Special" };
+
+  // ---- behind-the-scenes (js/data/bts.js) merged onto titles and characters ----
+  const BT = M.btsTitles || {}, BC = M.btsChars || {};
+  const btsOf = (b) => ({ costume: b.costume || [], vfx: b.vfx || [], prod: b.prod || [] });
+  M.titles.forEach((t) => { const b = BT[t.id]; if (b) { t.crew = b.crew || {}; t.bts = btsOf(b); t.btsSrc = b.src || []; } });
+  M.characters.forEach((c) => { const b = BC[c.id]; if (b) { c.bts = btsOf(b); c.btsSrc = b.src || []; } });
+  U.CREW = [["director", "Director"], ["costume", "Costume design"], ["production", "Production design"], ["dp", "Cinematography"],
+    ["composer", "Music"], ["vfxSup", "VFX supervisor"], ["vfx", "VFX vendors"], ["previs", "Previs"]];
+  U.btsCount = (x) => (x && x.bts ? x.bts.costume.length + x.bts.vfx.length + x.bts.prod.length : 0);
+  // "A, B and others" -> ["A","B"]; keeps duos like "Anthony and Joe Russo" or "Bert & Bertie" together.
+  U.splitCrew = function (s) {
+    const out = [];
+    String(s || "").replace(/CGCG, Inc\./g, "CGCG Inc.").replace(/\s*and (?:\w+ )?others$/i, "").split(/,\s*|;\s*(?:songs by\s*)?/).forEach((part) => {
+      part = part.replace(/\s*\([^)]*\)/g, "").trim(); if (!part) return;
+      const m = part.match(/^(.+?) and (.+)$/);
+      if (m && /\s/.test(m[1])) { out.push(m[1].trim(), m[2].trim()); } else out.push(part);
+    });
+    return out;
+  };
+  const srcLabel = (u) => {
+    const wd = u.match(/wikidata\.org\/wiki\/(Q\d+)/); if (wd) return "Wikidata " + wd[1];
+    try { return decodeURIComponent(u.split("/wiki/")[1] || u).replace(/_/g, " "); } catch (e) { return u; }
+  };
+  let btsOpen = false; try { btsOpen = localStorage.getItem("mcu-bts-open") === "1"; } catch (e) { /* private mode */ }
+  document.addEventListener("toggle", (e) => {
+    if (!e.target.classList || !e.target.classList.contains("bts") || e.target.dataset.sticky === "0") return;
+    btsOpen = e.target.open; try { localStorage.setItem("mcu-bts-open", btsOpen ? "1" : "0"); } catch (err) { /* ignore */ }
+  }, true);
+  U.btsBlock = function (x, opts) {
+    opts = opts || {};
+    if (!x || !x.bts) return "";
+    const n = U.btsCount(x);
+    const list = (arr) => `<ul class="bts-list">${arr.map((f) => `<li>${U.esc(f)}</li>`).join("")}</ul>`;
+    const crew = x.crew ? U.CREW.filter(([k]) => x.crew[k]).map(([k, l]) => `<dt>${l}</dt><dd>${U.esc(x.crew[k])}</dd>`).join("") : "";
+    const sec = (cls, label, arr) => arr.length ? `<h4 class="bts-h ${cls}">${label}</h4>${list(arr)}` : "";
+    const open = opts.open != null ? opts.open : btsOpen;
+    return `<details class="bts"${open ? " open" : ""}${opts.open != null ? ' data-sticky="0"' : ""}>
+      <summary><span class="bts-sum">Behind the scenes</span><small>${n ? n + " production note" + (n > 1 ? "s" : "") : "crew file"}</small></summary>
+      <div class="bts-body">
+        ${crew ? `<h4 class="bts-h crew">Crew</h4><dl class="facts bts-crew">${crew}</dl>` : ""}
+        ${sec("cos", "Costume design", x.bts.costume)}
+        ${sec("vfx", "Previs &amp; VFX", x.bts.vfx)}
+        ${sec("prod", "Production notes", x.bts.prod)}
+        ${n ? "" : `<p class="muted small">No verified production notes yet.</p>`}
+        ${x.btsSrc && x.btsSrc.length ? `<p class="bts-src">Sources: ${x.btsSrc.map((u) => `<a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(srcLabel(u))}</a>`).join(" · ")}</p>` : ""}
+      </div>
+    </details>`;
+  };
   U.statusLabel = { check: "check release status", upcoming: "unreleased" };
 
   // ---- deterministic colour per id ----
@@ -134,6 +182,7 @@
         <div class="chip-row">${c.apps.map(U.titleChip).join("")}</div>
         <h3 class="mini-title">Notable fate</h3>
         ${U.spoiler(c.fate)}
+        ${U.btsBlock(c)}
       </div>`);
   };
 
@@ -161,7 +210,8 @@
           return `<li style="--th:${th.colour}"><span class="th-dot"></span><div><b>${l.from === id ? "→" : "←"} <button class="link" data-title="${other.id}">${U.esc(other.title)}</button></b> <small>${th.label}</small><br>${U.esc(l.why)}</div></li>`;
         }).join("")}</ul>` : ""}
         ${pc ? `<h3 class="mini-title">Post-credits</h3>${U.spoiler(pc.tease)}` : ""}
-        ${eggs.length ? `<p><a class="btn btn-ghost small" href="#eggs?title=${t.id}" data-close>${eggs.length} Easter egg${eggs.length > 1 ? "s" : ""} in this title →</a></p>` : ""}
+        ${U.btsBlock(t)}
+        <p class="modal-links">${eggs.length ? `<a class="btn btn-ghost small" href="#eggs?title=${t.id}" data-close>${eggs.length} Easter egg${eggs.length > 1 ? "s" : ""} in this title →</a> ` : ""}${t.crew ? `<a class="btn btn-ghost small" href="#bts?title=${t.id}" data-close>Crew directory →</a>` : ""}</p>
       </div>`);
   };
 

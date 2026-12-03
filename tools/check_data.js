@@ -2,7 +2,7 @@
 /* Data sanity check: node tools/check_data.js */
 global.window = {};
 const path = require("path");
-["titles", "characters", "connections", "eggs", "trivia"].forEach((f) => require(path.join(__dirname, "..", "js", "data", f + ".js")));
+["titles", "characters", "connections", "eggs", "trivia", "bts"].forEach((f) => require(path.join(__dirname, "..", "js", "data", f + ".js")));
 const M = window.MCU; let errors = 0;
 const err = (m) => { errors++; console.log("ERROR:", m); };
 const dupes = (arr, label) => { const s = new Set(); arr.forEach((x) => { if (s.has(x)) err(`duplicate ${label} id: ${x}`); s.add(x); }); return s; };
@@ -33,6 +33,29 @@ M.titles.forEach((t) => {
     if (c && c.actor && t.actor && c.actor !== t.actor && t.id !== "incredible-hulk") err(`${t.id} lead actor ${t.actor} != character actor ${c.actor}`); }
 });
 M.characters.forEach((c) => { if (c.actor != null && !actorStr(c.actor)) err(`${c.id} bad actor`); if (c.actorNote && !c.actor) err(`${c.id} note without actor`); });
+// behind-the-scenes (js/data/bts.js)
+const BTS_KEYS = ["costume", "vfx", "prod"], CREW_KEYS = ["director", "costume", "production", "dp", "composer", "vfxSup", "vfx", "previs"];
+const okStr = (x) => typeof x === "string" && x.trim().length > 0 && x === x.trim();
+const checkBts = (label, b, needCrew) => {
+  if (!b || typeof b !== "object") { err(`${label} bts missing`); return 0; }
+  Object.keys(b).forEach((k) => { if (![...BTS_KEYS, "src", "crew"].includes(k)) err(`${label} bts unknown key ${k}`); });
+  let n = 0; const seen = new Set();
+  BTS_KEYS.forEach((k) => { if (b[k] == null) return;
+    if (!Array.isArray(b[k])) { err(`${label} bts.${k} not an array`); return; }
+    b[k].forEach((f, i) => { if (!okStr(f)) err(`${label} bts.${k}[${i}] empty or untrimmed`); else if (seen.has(f.toLowerCase())) err(`${label} duplicate bts fact: ${f.slice(0, 50)}`); seen.add(String(f).toLowerCase()); n++; }); });
+  if (!Array.isArray(b.src) || !b.src.length) err(`${label} bts has no sources`);
+  else { b.src.forEach((u) => { if (!/^https:\/\/(en\.wikipedia|www\.wikidata)\.org\/wiki\//.test(u)) err(`${label} bad source url ${u}`); }); if (new Set(b.src).size !== b.src.length) err(`${label} duplicate source`); }
+  if (needCrew) { if (!b.crew || typeof b.crew !== "object") err(`${label} crew missing`);
+    else Object.entries(b.crew).forEach(([k, v]) => { if (!CREW_KEYS.includes(k)) err(`${label} crew unknown role ${k}`); if (!okStr(v)) err(`${label} crew.${k} empty`); }); }
+  return n;
+};
+const BT = M.btsTitles || {}, BC = M.btsChars || {};
+Object.keys(BT).forEach((id) => { if (!T.has(id)) err(`bts title '${id}' not in titles`); });
+Object.keys(BC).forEach((id) => { if (!C.has(id)) err(`bts character '${id}' not in characters`); });
+let btsT = 0, btsC = 0, btsTn = 0, btsCn = 0;
+M.titles.forEach((t) => { if (BT[t.id]) { const n = checkBts(t.id, BT[t.id], true); btsTn += n; if (n) btsT++; } });
+M.characters.forEach((c) => { if (BC[c.id]) { const n = checkBts(c.id, BC[c.id], false); btsCn += n; if (n) btsC++; } });
+console.log(`bts: ${btsT}/${M.titles.length} titles (${btsTn} facts, ${Object.values(BT).filter((b) => b.crew && b.crew.costume).length} with costume designer), ${btsC}/${M.characters.length} characters (${btsCn} facts)`);
 const playable = M.titles.filter((t) => !t.status && t.actor);
 console.log(`actor data: ${M.titles.filter((t) => t.actor).length} titles with a lead actor (${playable.length} released, ${new Set(playable.map((t) => t.actor)).size} distinct leads), ${M.characters.filter((c) => c.actor).length} characters with an actor (${new Set(M.characters.filter((c) => c.actor).map((c) => c.actor)).size} distinct)`);
 const by = (k) => M.characters.reduce((o, c) => ((o[c[k]] = (o[c[k]] || 0) + 1), o), {});

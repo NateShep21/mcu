@@ -119,5 +119,11 @@ window.MCU = window.MCU || {};
   add("visionquest", "comic", "Phineas Horton", "The 1939 inventor behind J.I.M. shares a name with the comics creator of the original Human Torch android.");
   add("visionquest", "cameo", "Old AI friends", "F.R.I.D.A.Y. and E.D.I.T.H. appear as AI personas.");
   add("visionquest", "post-credit", "Mount Wundagore", "Robert Downey Jr.'s Doom and Elizabeth Olsen's Wanda appear uncredited in the finale's mid-credits.", true);
+  // ---- behind the scenes ----
+  add("first-avenger", "prop", "Three shields", "Besides the hero shield, the props team made a polyurethane stunt shield and an ultrasoft one for Steve's back so accidents wouldn't hurt Chris Evans.");
+  add("wandavision", "prop", "Agnes's brooch", "Costume designer Mayes C. Rubeo hid a medallion of three witches on Agnes's outfits as a clue that she was really Agatha.");
+  add("multiverse-of-madness", "prop", "One Darkhold, two titles", "The props team made the Darkhold for WandaVision, then reused it in the film so the book stayed consistent.");
+  add("fantastic-four", "comic", "The Thing's beard", "Ben Grimm's rocky beard comes from Fantastic Four #605 (2012).");
+  add("wonder-man", "comic", "Three classic suits", "Simon's outfits nod to the green jumpsuit and jetpack (West Coast Avengers vol. 2 #12), the black-and-red suit (Avengers #253) and the red safari jacket (Avengers #167).");
   window.MCU.eggs = E;
 })();

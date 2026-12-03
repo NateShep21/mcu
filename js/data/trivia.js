@@ -50,7 +50,18 @@ window.MCU.trivia = [
   { q: "What is the name of the Hulk's cousin?", a: ["Betty Ross", "Jennifer Walters", "Titania", "Skaar"], c: 1, fact: "She-Hulk, an attorney." },
   { q: "In Endgame, what does Captain America say when he lifts Mjolnir?", a: ["Nothing; Thor shouts 'I knew it!'", "'Avengers, assemble'", "'Language'", "'I can do this all day'"], c: 0, fact: "Thor's delighted 'I knew it!' is the reaction." },
   { q: "Who created Ultron?", a: ["Hank Pym", "Tony Stark and Bruce Banner", "Hydra", "Justin Hammer"], c: 1, fact: "In the MCU it was Tony and Bruce, not Hank Pym as in the comics." },
-  { q: "Which hero is the avatar of Khonshu?", a: ["Moon Knight", "Blade", "Werewolf by Night", "Black Knight"], c: 0, fact: "Marc Spector and Steven Grant." }
+  { q: "Which hero is the avatar of Khonshu?", a: ["Moon Knight", "Blade", "Werewolf by Night", "Black Knight"], c: 0, fact: "Marc Spector and Steven Grant." },
+  // ---- behind the scenes ----
+  { q: "Which effects shop built the 10 ft, 800 lb animatronic Iron Monger for Iron Man?", a: ["Weta Workshop", "Stan Winston Studios", "Legacy Effects", "Amalgamated Dynamics"], c: 1, fact: "Its arm alone needed five operators." },
+  { q: "Who designed the costumes for Black Panther?", a: ["Ruth E. Carter", "Alexandra Byrne", "Judianna Makovsky", "Mayes C. Rubeo"], c: 0, fact: "Carter won Academy Awards for Black Panther and for Wakanda Forever." },
+  { q: "Which VFX company built the 'Masquerade' facial-capture system for Thanos?", a: ["ILM", "Wētā FX", "Digital Domain", "Framestore"], c: 2, fact: "It turned Josh Brolin's performance into over 400 Thanos shots across Infinity War and Endgame." },
+  { q: "Who gave the motion-capture performance for the fire demon Surtur in Thor: Ragnarok?", a: ["Clancy Brown", "Taika Waititi", "Idris Elba", "Karl Urban"], c: 1, fact: "Waititi did the mo-cap and Clancy Brown voiced him." },
+  { q: "What was the desert rock filmed on set as a lighting reference for the Thing nicknamed?", a: ["Rocky", "Benjy", "Jennifer", "Yancy"], c: 2, fact: "Ebon Moss-Bachrach played the Thing with motion capture rather than prosthetics." },
+  { q: "Roughly how much did Galactus's practical armour weigh in First Steps?", a: ["35 lb", "120 lb", "350 lb", "800 lb"], c: 2, fact: "Ralph Ineson needed a support crew to keep him cool between takes." },
+  { q: "Which previs studio is credited on The Avengers, Civil War, Doctor Strange, Ragnarok and Captain Marvel?", a: ["The Third Floor", "Proof", "Halon", "Day for Nite"], c: 0, fact: "Previs is the rough animated blueprint of action scenes made before filming." },
+  { q: "What did Kevin Feige have digitally removed from Mickey Rourke in Iron Man 2?", a: ["A scar", "A 'Loki' tattoo", "A gold tooth", "A nose ring"], c: 1, fact: "It honoured Rourke's late dog, but Feige worried it would confuse audiences ahead of Thor." },
+  { q: "Why doesn't the Grandmaster have blue skin, as he does in the comics?", a: ["Make-up allergies", "Jeff Goldblum had already played a blue alien in Earth Girls Are Easy", "It clashed with the Sakaar sets", "Test audiences disliked it"], c: 1, fact: "Waititi also didn't want to hide Goldblum's personality by concealing his appearance." },
+  { q: "How many individually sculpted silicone moulds made up Killmonger's ritual scars?", a: ["9", "30", "90", "300"], c: 2, fact: "They took two and a half hours to apply." }
 ];
 window.MCU.ranks = [
   { min: 0, name: "Recruit", line: "Everyone starts somewhere. Rewatch and try again!" },

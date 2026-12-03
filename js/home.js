@@ -20,6 +20,7 @@
       ["phases", "Phases", "Phases 1 to 6 in release and in-universe order", "#e8b130"],
       ["connections", "Connections", "Map of the threads, Infinity Stones and post-credits scenes", "#4fa3ff"],
       ["eggs", "Easter Eggs", `${M.eggs.length} cameos, props and comic nods`, "#27d07b"],
+      ["bts", "Behind the Scenes", "Costume design, previs, VFX studios and crew for every project", "#ff8a3d"],
       ["games", "Actor Match-Up", `Match films to lead actors and actors to characters, plus a ${M.trivia.length}-question trivia bank`, "#b48cff"]
     ];
     U.$("#homeCards").innerHTML = cards.map(([h, t, d, c]) => `<a class="nav-card" href="#${h}" style="--c:${c}"><span class="nc-title">${t}</span><span class="nc-desc">${d}</span><span class="nc-arrow" aria-hidden="true">→</span></a>`).join("");
