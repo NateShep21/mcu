@@ -4,11 +4,11 @@
   const NS = "http://www.w3.org/2000/svg";
   const LANES = [
     { name: "Team-ups", ids: ["avengers", "age-of-ultron", "infinity-war", "endgame", "doomsday", "secret-wars", "thunderbolts", "the-marvels"] },
-    { name: "Iron Man & Spider-Man", ids: ["iron-man", "iron-man-2", "iron-man-3", "homecoming", "far-from-home", "no-way-home", "brand-new-day", "ironheart"] },
+    { name: "Iron Man & Spider-Man", ids: ["iron-man", "iron-man-2", "iron-man-3", "homecoming", "far-from-home", "no-way-home", "brand-new-day", "ironheart", "yfnsm", "yfnsm-s2"] },
     { name: "Captain America", ids: ["first-avenger", "winter-soldier", "civil-war", "black-widow", "fatws", "brave-new-world", "hawkeye"] },
     { name: "Thor & cosmic", ids: ["thor", "dark-world", "gotg", "gotg2", "ragnarok", "captain-marvel", "eternals", "love-and-thunder", "i-am-groot", "holiday-special", "gotg3", "secret-invasion", "fantastic-four"] },
-    { name: "Mystic & multiverse", ids: ["doctor-strange", "wandavision", "loki", "what-if", "multiverse-of-madness", "werewolf-by-night", "loki-s2", "what-if-s2", "agatha", "what-if-s3", "deadpool-wolverine", "marvel-zombies", "moon-knight"] },
-    { name: "Street-level & Wakanda", ids: ["incredible-hulk", "ant-man", "black-panther", "ant-man-wasp", "shang-chi", "ms-marvel", "she-hulk", "wakanda-forever", "quantumania", "echo", "daredevil-ba", "eyes-of-wakanda", "wonder-man", "daredevil-ba-s2"] }
+    { name: "Mystic & multiverse", ids: ["doctor-strange", "wandavision", "loki", "what-if", "multiverse-of-madness", "werewolf-by-night", "loki-s2", "what-if-s2", "agatha", "what-if-s3", "deadpool-wolverine", "marvel-zombies", "moon-knight", "visionquest"] },
+    { name: "Street-level & Wakanda", ids: ["incredible-hulk", "ant-man", "black-panther", "ant-man-wasp", "shang-chi", "ms-marvel", "she-hulk", "wakanda-forever", "quantumania", "echo", "daredevil-ba", "eyes-of-wakanda", "wonder-man", "daredevil-ba-s2", "punisher-olk", "daredevil-ba-s3"] }
   ];
   const NW = 120, NH = 34, LANE_H = 92, TOP = 54, LEFT = 150;
   let layout = null, active = null, threadOn = {};
@@ -34,7 +34,7 @@
     const s = t.title.replace("Captain America: ", "Cap: ").replace("Guardians of the Galaxy", "Guardians").replace("Doctor Strange in the Multiverse of Madness", "Multiverse of Madness")
       .replace("Shang-Chi and the Legend of the Ten Rings", "Shang-Chi").replace("Spider-Man: ", "Spidey: ").replace("Avengers: ", "Avengers: ").replace("The Falcon and the Winter Soldier", "Falcon & Winter Soldier")
       .replace("Ant-Man and the Wasp: Quantumania", "Quantumania").replace("Black Panther: Wakanda Forever", "Wakanda Forever").replace("The Guardians of the Galaxy Holiday Special", "Holiday Special")
-      .replace("She-Hulk: Attorney at Law", "She-Hulk").replace("The Fantastic Four: First Steps", "Fantastic Four").replace("Daredevil: Born Again (Season 2)", "Daredevil BA S2").replace("Daredevil: Born Again", "Daredevil: BA")
+      .replace("She-Hulk: Attorney at Law", "She-Hulk").replace("The Fantastic Four: First Steps", "Fantastic Four").replace("Daredevil: Born Again (Season 2)", "Daredevil BA S2").replace("Daredevil: Born Again (Season 3)", "Daredevil BA S3").replace("The Punisher: One Last Kill", "Punisher: Last Kill").replace("Your Friendly Neighborhood Spider-Man", "Friendly Spidey").replace("Daredevil: Born Again", "Daredevil: BA")
       .replace(" (Season 1)", "").replace(" (Season 2)", " S2").replace(" (Season 3)", " S3").replace("Thor: The Dark World", "The Dark World").replace("Captain America: Brave New World", "Brave New World");
     return s.length > 22 ? s.slice(0, 21) + "…" : s;
   }

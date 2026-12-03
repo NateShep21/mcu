@@ -1,5 +1,5 @@
 /* MCU titles: films, Disney+ series and specials. Original synopses written for this fan site.
-   status: "released" | "check" (dated before Dec 2026, confirm it came out on schedule) | "upcoming".
+   status: "released" (default) | "upcoming" (not out as of November 2026; due = official date). Facts checked November 2026.
    actor/as: top-billed lead and the role they play (ensembles: the single top-billed lead). cast: main stars, used to avoid ambiguous match-up pairs.
    lead: roster id of the lead character. chrono: best-known in-universe order (lower = earlier). Null = not placed. */
 window.MCU = window.MCU || {};
@@ -115,33 +115,42 @@ window.MCU.titles = [
     synopsis: "Freed from Wanda's spell, Agatha Harkness assembles a coven of witches to walk the legendary Witches' Road." },
   { id: "what-if-s3", actor: "Jeffrey Wright", as: "The Watcher (voice)", title: "What If...? (Season 3)", year: 2024, released: "Dec 2024", phase: 5, type: "series", chrono: null,
     synopsis: "The final animated season of the Watcher's alternate-universe stories." },
+  { id: "yfnsm", actor: "Hudson Thames", as: "Peter Parker (voice)", title: "Your Friendly Neighborhood Spider-Man", year: 2025, released: "Jan 2025", phase: 5, type: "series", chrono: null, note: "Animated, set in an alternate reality where Norman Osborn mentors Peter instead of Tony Stark.",
+    synopsis: "An animated retelling of Peter Parker's first year as Spider-Man, drawn in a style that honours the early comics." },
   { id: "brave-new-world", actor: "Anthony Mackie", as: "Sam Wilson", lead: "sam-cap", cast: ["Anthony Mackie", "Harrison Ford", "Tim Blake Nelson"], title: "Captain America: Brave New World", year: 2025, released: "Feb 2025", phase: 5, type: "film", chrono: 50,
     synopsis: "Sam Wilson, now Captain America, is caught in an international incident after an attack on newly elected President Thaddeus Ross." },
   { id: "daredevil-ba", actor: "Charlie Cox", as: "Matt Murdock", lead: "daredevil", title: "Daredevil: Born Again", year: 2025, released: "Mar 2025", phase: 5, type: "series", chrono: 52,
     synopsis: "Matt Murdock, back in the courtroom and the suit, faces Wilson Fisk's new bid for respectability as he runs for mayor of New York." },
   { id: "thunderbolts", actor: "Florence Pugh", as: "Yelena Belova", cast: ["Florence Pugh", "Sebastian Stan", "David Harbour", "Wyatt Russell", "Hannah John-Kamen", "Olga Kurylenko", "Lewis Pullman", "Julia Louis-Dreyfus"], title: "Thunderbolts*", year: 2025, released: "May 2025", phase: 5, type: "film", chrono: 53,
     synopsis: "A group of disgraced operatives, set up to be disposed of, must work together against a dangerously powerful man. The last Phase 5 film." },
-  { id: "ironheart", actor: "Dominique Thorne", as: "Riri Williams", lead: "ironheart", title: "Ironheart", year: 2025, released: "Jun 2025", phase: 5, type: "series", chrono: 54, note: "Marvel grouped this series with Phase 5 even though it streamed after Thunderbolts*.",
+  { id: "ironheart", actor: "Dominique Thorne", as: "Riri Williams", lead: "ironheart", title: "Ironheart", year: 2025, released: "Jun 2025", phase: 5, type: "series", chrono: 54, note: "Marvel counts Ironheart as the final Phase Five title, even though it streamed after Thunderbolts*.",
     synopsis: "Teen genius Riri Williams builds her own armour back home in Chicago and gets entangled with a crew that mixes tech with magic." },
 
-  { id: "eyes-of-wakanda", title: "Eyes of Wakanda", year: 2025, released: "Aug 2025", phase: 5, type: "series", chrono: null, note: "Animated. Marvel listed it under Phase 5; grouping worth double-checking.",
-    synopsis: "An animated series following Wakandan warriors sent across history to recover vibranium artefacts from the outside world." },
-  { id: "marvel-zombies", title: "Marvel Zombies", year: 2025, released: "Sep 2025", phase: 5, type: "series", chrono: null, note: "Animated alternate-universe series. Phase grouping worth double-checking.",
-    synopsis: "An animated alternate-universe horror series in which surviving heroes fight to outlast a zombie plague." },
-
   // ---------------- PHASE 6 ----------------
-  { id: "fantastic-four", actor: "Pedro Pascal", as: "Reed Richards", lead: "mister-fantastic", cast: ["Pedro Pascal", "Vanessa Kirby", "Ralph Ineson", "Julia Garner"], title: "The Fantastic Four: First Steps", year: 2025, released: "Jul 2025", phase: 6, type: "film", chrono: null, universe: "Earth-828",
-    synopsis: "On a retro-futuristic alternate Earth, Marvel's first family must protect their world, and their unborn child, from the planet-devouring Galactus and his herald." },
-  { id: "wonder-man", actor: "Yahya Abdul-Mateen II", as: "Simon Williams", title: "Wonder Man", year: 2026, released: "Jan 2026 (scheduled)", phase: 6, type: "series", chrono: null, status: "check",
-    synopsis: "A Disney+ series about actor Simon Williams. Scheduled for January 2026; check release status and details." },
-  { id: "daredevil-ba-s2", actor: "Charlie Cox", as: "Matt Murdock", lead: "daredevil", title: "Daredevil: Born Again (Season 2)", year: 2026, released: "Mar 2026 (scheduled)", phase: 6, type: "series", chrono: null, status: "check",
-    synopsis: "The second season of Matt Murdock's return. Scheduled for 2026; check release status and details." },
-  { id: "brand-new-day", actor: "Tom Holland", as: "Peter Parker", lead: "spider-man", title: "Spider-Man: Brand New Day", year: 2026, released: "Jul 2026 (scheduled)", phase: 6, type: "film", chrono: null, status: "check",
-    synopsis: "Tom Holland's fourth solo Spider-Man film, following No Way Home. Scheduled for July 2026; check release status. No plot details are listed here." },
-  { id: "doomsday", title: "Avengers: Doomsday", year: 2026, released: "Dec 2026 (scheduled)", phase: 6, type: "film", chrono: null, status: "upcoming",
-    synopsis: "The next Avengers team-up, with Robert Downey Jr. announced as Victor von Doom. Scheduled for 18 December 2026. No plot details are listed here." },
-  { id: "secret-wars", title: "Avengers: Secret Wars", year: 2027, released: "Dec 2027 (scheduled)", phase: 6, type: "film", chrono: null, status: "upcoming",
-    synopsis: "Planned finale of the Multiverse Saga. Coming soon. No plot details are listed here." }
+  { id: "fantastic-four", actor: "Pedro Pascal", as: "Reed Richards", lead: "mister-fantastic", cast: ["Pedro Pascal", "Vanessa Kirby", "Ebon Moss-Bachrach", "Joseph Quinn", "Julia Garner", "Ralph Ineson"], title: "The Fantastic Four: First Steps", year: 2025, released: "Jul 2025", phase: 6, type: "film", chrono: null, universe: "Earth-828", note: "Opens Phase Six.",
+    synopsis: "On a retro-futuristic alternate Earth, Marvel's first family must protect their world, and their newborn son, from the planet-devouring Galactus and his herald." },
+  { id: "eyes-of-wakanda", title: "Eyes of Wakanda", year: 2025, released: "Aug 2025", phase: 6, type: "series", chrono: 0.5, note: "Animated miniseries set on the main MCU timeline. Marvel counts it as the first series of Phase Six.",
+    synopsis: "An animated series following the Hatut Zaraze, Wakandan warriors sent across history to recover vibranium artefacts from the outside world." },
+  { id: "marvel-zombies", title: "Marvel Zombies", year: 2025, released: "Sep 2025", phase: 6, type: "series", chrono: null, note: "Animated, set in the alternate reality of What If...?'s zombie episode. Part of Phase Six.",
+    synopsis: "An animated alternate-universe horror series in which surviving heroes fight to outlast a zombie plague." },
+  { id: "wonder-man", actor: "Yahya Abdul-Mateen II", as: "Simon Williams", lead: "wonder-man", cast: ["Yahya Abdul-Mateen II", "Ben Kingsley"], title: "Wonder Man", year: 2026, released: "Jan 2026", phase: 6, type: "series", chrono: 55, note: "Released under the 'Marvel Spotlight' banner.",
+    synopsis: "A struggling actor who secretly has powers teams up with Trevor Slattery to chase the lead in a remake of a superhero film, in a Hollywood where powered people are barred from working." },
+  { id: "daredevil-ba-s2", actor: "Charlie Cox", as: "Matt Murdock", lead: "daredevil", cast: ["Charlie Cox", "Vincent D'Onofrio", "Krysten Ritter", "Wilson Bethel"], title: "Daredevil: Born Again (Season 2)", year: 2026, released: "Mar 2026", phase: 6, type: "series", chrono: 56,
+    synopsis: "Matt Murdock gathers allies to resist Mayor Wilson Fisk and his Anti-Vigilante Task Force as the fight for New York comes to a head." },
+  { id: "punisher-olk", actor: "Jon Bernthal", as: "Frank Castle", lead: "punisher", title: "The Punisher: One Last Kill", year: 2026, released: "May 2026", phase: 6, type: "special", chrono: 57, note: "A Marvel Television Special Presentation, set alongside Born Again season 2.",
+    synopsis: "Haunted by his past and trying to put the Punisher behind him, Frank Castle is pulled back into the fight when a crime boss puts a bounty on his head." },
+  { id: "brand-new-day", actor: "Tom Holland", as: "Peter Parker", lead: "spider-man", cast: ["Tom Holland", "Zendaya", "Sadie Sink", "Jacob Batalon", "Jon Bernthal", "Florence Pugh", "Mark Ruffalo"], title: "Spider-Man: Brand New Day", year: 2026, released: "Jul 2026", phase: 6, type: "film", chrono: 58, note: "Co-produced with Sony Pictures.",
+    synopsis: "Four years after the world forgot him, Peter protects New York alone, until his powers start changing and a young telepath goes after the Department of Damage Control." },
+  { id: "visionquest", actor: "Paul Bettany", as: "Vision", lead: "vision", cast: ["Paul Bettany", "James Spader"], title: "VisionQuest", year: 2026, released: "Oct 2026", phase: 6, type: "series", chrono: 59, note: "Ran from 13 October to 10 November 2026.",
+    synopsis: "Living in hiding, Vision tries to understand who he is through the AI personas in his programming, and goes on the run with a teenager who may be his son." },
+  { id: "doomsday", title: "Avengers: Doomsday", year: 2026, released: "18 Dec 2026 (scheduled)", due: "18 Dec 2026", phase: 6, type: "film", chrono: null, status: "upcoming", note: "Not released yet (as of November 2026). Moved from May 2026 to 18 December 2026 (US date).",
+    synopsis: "The next Avengers team-up, directed by the Russo brothers, with Robert Downey Jr. as Victor von Doom. Marvel's official premise brings heroes from several universes together against Doom as the multiverse collapses." },
+  { id: "yfnsm-s2", title: "Your Friendly Neighborhood Spider-Man (Season 2)", year: 2027, released: "13 Jan 2027 (scheduled)", due: "13 Jan 2027", phase: 6, type: "series", chrono: null, status: "upcoming", note: "Animated, alternate reality. Not released yet.",
+    synopsis: "The second season of the animated series about a young Peter Parker, with Hudson Thames voicing Spider-Man." },
+  { id: "daredevil-ba-s3", title: "Daredevil: Born Again (Season 3)", year: 2027, released: "Mar 2027 (scheduled)", due: "Mar 2027", phase: 6, type: "series", chrono: null, status: "upcoming", note: "Announced as the final season. Not released yet.",
+    synopsis: "The third and final season of Matt Murdock's return, with Charlie Cox back as Daredevil." },
+  { id: "secret-wars", title: "Avengers: Secret Wars", year: 2027, released: "17 Dec 2027 (scheduled)", due: "17 Dec 2027", phase: 6, type: "film", chrono: null, status: "upcoming", note: "Not released yet. Originally set for 2025, now dated 17 December 2027 (US date).",
+    synopsis: "The planned finale of the Multiverse Saga and the sequel to Avengers: Doomsday." }
 ];
 
 window.MCU.phases = [

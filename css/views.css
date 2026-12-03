@@ -193,3 +193,4 @@
   .phase-num { width: 48px; height: 48px; font-size: 2.1rem; }
 }
 .title-card .status-chip, .title-file .status-chip { align-self: flex-start; }
+.home-updated { margin: 12px 0 0; text-align: center; }

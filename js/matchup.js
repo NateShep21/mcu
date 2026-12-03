@@ -8,7 +8,8 @@
     ["black-panther", "killmonger"], ["doctor-strange", "kaecilius"], ["doctor-strange", "dormammu"], ["captain-marvel", "yon-rogg"], ["captain-marvel", "dar-benn"],
     ["ant-man", "yellowjacket"], ["ant-man", "kang"], ["star-lord", "ego"], ["star-lord", "ronan"], ["rocket", "high-evolutionary"], ["shang-chi", "wenwu"],
     ["moon-knight", "arthur-harrow"], ["daredevil", "kingpin"], ["sam-cap", "thaddeus-ross"], ["sylvie", "he-who-remains"], ["deadpool", "cassandra-nova"],
-    ["mister-fantastic", "galactus"], ["nick-fury", "gravik"], ["shuri", "namor"], ["wasp", "ghost"], ["echo", "kingpin"], ["vision", "ultron"], ["yelena", "valentina"]];
+    ["mister-fantastic", "galactus"], ["nick-fury", "gravik"], ["shuri", "namor"], ["wasp", "ghost"], ["echo", "kingpin"], ["vision", "ultron"], ["yelena", "valentina"],
+    ["ironheart", "the-hood"], ["spider-man", "jean-grey"], ["punisher", "ma-gnucci"]];
   const shortPower = (c) => c.powers.split(/;/)[0].replace(/^(.{0,46}).*$/, (m, a) => (m.length > 46 ? a.replace(/[\s,]+\S*$/, "") + "…" : m));
 
   // Each category returns candidate pairs {id, a:{...face}, b:{...face}} plus a uniqueness key for side B.

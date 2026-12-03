@@ -1,6 +1,16 @@
 /* MCU Trivia. c = index of the correct answer. */
 window.MCU = window.MCU || {};
 window.MCU.trivia = [
+  { q: "Who plays Victor von Doom in the MCU?", a: ["Pedro Pascal", "Robert Downey Jr.", "Ralph Ineson", "Tom Hiddleston"], c: 1, fact: "Downey, the original Iron Man, debuted as Doom in The Fantastic Four: First Steps' mid-credits scene." },
+  { q: "What is the name of Reed and Sue's son, born in First Steps?", a: ["Franklin", "Valeria", "Johnny", "Victor"], c: 0, fact: "Galactus wants baby Franklin for his cosmic power." },
+  { q: "Which planet-eater threatens Earth-828 in First Steps?", a: ["Ego", "Galactus", "Thanos", "Arishem"], c: 1, fact: "Ralph Ineson plays Galactus; Julia Garner plays his herald, Shalla-Bal." },
+  { q: "Which young telepath clashes with Peter in Spider-Man: Brand New Day?", a: ["Jean Grey", "America Chavez", "Kamala Khan", "Wanda Maximoff"], c: 0, fact: "Sadie Sink plays Jean Grey, who is searching for her sister Sara." },
+  { q: "Who co-leads Wonder Man with Simon Williams?", a: ["Wong", "Trevor Slattery", "Mobius", "Kingo"], c: 1, fact: "Ben Kingsley's ex-'Mandarin' returns as Simon's friend and fellow actor." },
+  { q: "Which title closed out Phase Five?", a: ["Thunderbolts*", "Ironheart", "Daredevil: Born Again", "Eyes of Wakanda"], c: 1, fact: "Ironheart (June 2025) is the last Phase Five title; Eyes of Wakanda opened Phase Six's series." },
+  { q: "Which film opened Phase Six?", a: ["Captain America: Brave New World", "Thunderbolts*", "The Fantastic Four: First Steps", "Spider-Man: Brand New Day"], c: 2, fact: "First Steps arrived in July 2025." },
+  { q: "Which villain does Sacha Baron Cohen play in Ironheart?", a: ["Mephisto", "Dormammu", "Nightmare", "Blackheart"], c: 0, fact: "The demon is the source of the Hood's cloak." },
+  { q: "Which crime boss puts a bounty on Frank Castle in The Punisher: One Last Kill?", a: ["Kingpin", "Ma Gnucci", "Hammerhead", "Madame Masque"], c: 1, fact: "Judith Light plays Ma Gnucci." },
+  { q: "When is Avengers: Doomsday due in cinemas?", a: ["May 2026", "July 2026", "18 December 2026", "17 December 2027"], c: 2, fact: "It was moved from May 2026. Secret Wars follows on 17 December 2027." },
   { q: "Which film launched the MCU in 2008?", a: ["The Incredible Hulk", "Iron Man", "Thor", "Captain America: The First Avenger"], c: 1, fact: "Iron Man came out in May 2008, a month before The Incredible Hulk." },
   { q: "Which Infinity Stone is inside the Tesseract?", a: ["Power", "Reality", "Space", "Soul"], c: 2, fact: "The Tesseract holds the Space Stone." },
   { q: "On which planet is the Soul Stone hidden?", a: ["Titan", "Vormir", "Xandar", "Sakaar"], c: 1, fact: "Vormir, guarded by the Red Skull." },
@@ -27,7 +37,7 @@ window.MCU.trivia = [
   { q: "Which villain says 'Fine, I'll do it myself'?", a: ["Ultron", "Thanos", "Loki", "Hela"], c: 1, fact: "In the Age of Ultron mid-credits scene." },
   { q: "Who wields the Necrosword in Thor: Love and Thunder?", a: ["Gorr", "Hela", "Malekith", "Zeus"], c: 0, fact: "Gorr the God Butcher." },
   { q: "What number is Rocket's test-subject code?", a: ["89P13", "616", "838", "10005"], c: 0, fact: "Revealed in Guardians Vol. 3." },
-  { q: "What is the name of the team in the 2025 film with an asterisk in the title?", a: ["Dark Avengers", "Thunderbolts*", "Young Avengers", "Midnight Angels"], c: 1, fact: "The asterisk has a payoff." },
+  { q: "What is the name of the team in the 2025 film with an asterisk in the title?", a: ["Dark Avengers", "Thunderbolts*", "Young Avengers", "Midnight Angels"], c: 1, fact: "The asterisk pays off when the team is renamed the New Avengers." },
   { q: "Who leads the Fantastic Four in First Steps?", a: ["Johnny Storm", "Ben Grimm", "Reed Richards", "Sue Storm"], c: 2, fact: "Mister Fantastic, of Earth-828." },
   { q: "Which Infinity Stone was hidden in Loki's sceptre?", a: ["Mind", "Soul", "Time", "Space"], c: 0, fact: "It later powered Vision." },
   { q: "Which film has Stan Lee's last cameo?", a: ["Captain Marvel", "Avengers: Endgame", "Spider-Man: Far From Home", "Infinity War"], c: 1, fact: "He drives by in 1970 shouting 'make love, not war'." },

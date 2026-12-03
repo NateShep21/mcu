@@ -77,10 +77,10 @@ window.MCU.links = [
   { from: "she-hulk", to: "daredevil-ba", thread: "crossover", why: "Matt Murdock teams up with Jen Walters." },
   { from: "wakanda-forever", to: "ironheart", thread: "crossover", why: "Riri Williams debuts in Wakanda Forever before her own series." },
   { from: "quantumania", to: "loki-s2", thread: "tease", why: "Loki and Mobius spot Kang variant Victor Timely in the post-credits." },
-  { from: "thunderbolts", to: "fantastic-four", thread: "tease", why: "The post-credits shows a Fantastic Four ship arriving." },
-  { from: "fantastic-four", to: "doomsday", thread: "tease", why: "A post-credits moment points towards Doom. Doomsday is upcoming." },
+  { from: "thunderbolts", to: "fantastic-four", thread: "tease", why: "Set 14 months later, the post-credits shows a craft from another universe entering Earth-616: the Fantastic Four's ship." },
+  { from: "fantastic-four", to: "doomsday", thread: "tease", why: "Mid-credits, four years later: Victor von Doom is found with baby Franklin. Doomsday is due 18 Dec 2026." },
   { from: "brave-new-world", to: "thunderbolts", thread: "politics", why: "Both films set up a world without Avengers and the race to fill that gap." },
-  { from: "doomsday", to: "secret-wars", thread: "multiverse", why: "Planned two-part finale of the Multiverse Saga. Upcoming." },
+  { from: "doomsday", to: "secret-wars", thread: "multiverse", why: "The two-part finale of the Multiverse Saga. Secret Wars is due 17 Dec 2027." },
   { from: "loki", to: "what-if", thread: "multiverse", why: "The Watcher's anthology explores the multiverse that Loki's finale broke wide open." },
   { from: "what-if", to: "what-if-s2", thread: "multiverse", why: "The anthology continues with new universes and new heroes." },
   { from: "what-if-s2", to: "what-if-s3", thread: "multiverse", why: "The final season wraps up the Watcher's stories." },
@@ -88,9 +88,24 @@ window.MCU.links = [
   { from: "endgame", to: "love-and-thunder", thread: "crossover", why: "Thor flies off with the Guardians at the end of Endgame and is still with them as Love and Thunder opens." },
   { from: "gotg2", to: "i-am-groot", thread: "crossover", why: "Baby Groot's short adventures are set around the time of Vol. 2." },
   { from: "holiday-special", to: "gotg3", thread: "crossover", why: "Reveals Mantis is Quill's half-sister and shows the Guardians' Knowhere base before Vol. 3." },
-  { from: "no-way-home", to: "brand-new-day", thread: "legacy", why: "Peter's next solo story after the world forgets him. Check release status." },
-  { from: "daredevil-ba", to: "daredevil-ba-s2", thread: "villain", why: "Matt and Mayor Fisk's war continues. Check release status." },
+  { from: "no-way-home", to: "brand-new-day", thread: "legacy", why: "Picks up four years after Strange's spell made the world forget Peter Parker." },
+  { from: "daredevil-ba", to: "daredevil-ba-s2", thread: "villain", why: "Matt's war with Mayor Fisk and his Anti-Vigilante Task Force comes to a head." },
   { from: "black-panther", to: "eyes-of-wakanda", thread: "legacy", why: "The animated series goes back through Wakanda's history and its secret warriors." },
+  { from: "thunderbolts", to: "doomsday", thread: "tease", why: "Marvel's premise for Doomsday picks up fourteen months after Thunderbolts*, with the New Avengers in the fight." },
+  { from: "daredevil-ba-s2", to: "punisher-olk", thread: "crossover", why: "One Last Kill runs alongside Born Again season 2, with Karen Page appearing." },
+  { from: "punisher-olk", to: "brand-new-day", thread: "crossover", why: "Frank Castle's state of mind going into Brand New Day is set up in his special." },
+  { from: "thunderbolts", to: "brand-new-day", thread: "crossover", why: "Yelena, now going by Black Widow, feeds Peter information from her bathhouse 'office'." },
+  { from: "she-hulk", to: "brand-new-day", thread: "crossover", why: "Banner's inhibitor tech helps Peter build one to control his changing powers." },
+  { from: "brand-new-day", to: "doomsday", thread: "tease", why: "A re-release scene has Strange and Wong warn that Doom is collecting anyone who could stop him." },
+  { from: "iron-man-3", to: "wonder-man", thread: "crossover", why: "Trevor Slattery, the fake Mandarin, co-leads Wonder Man and even revives the act." },
+  { from: "wandavision", to: "visionquest", thread: "legacy", why: "The 'White Vision' who flew off at the end of WandaVision gets his own series." },
+  { from: "agatha", to: "visionquest", thread: "crossover", why: "Billy Maximoff turns up to help his brother Tommy; Marvel framed VisionQuest as the end of a trilogy." },
+  { from: "age-of-ultron", to: "visionquest", thread: "villain", why: "James Spader returns as Ultron." },
+  { from: "multiverse-of-madness", to: "visionquest", thread: "tease", why: "A VisionQuest mid-credits scene returns to Mount Wundagore, where Doom comes for Wanda's power." },
+  { from: "visionquest", to: "doomsday", thread: "tease", why: "Robert Downey Jr.'s Doom appears in the finale's mid-credits." },
+  { from: "homecoming", to: "yfnsm", thread: "multiverse", why: "An animated alternate take on Peter's early days, with Norman Osborn as his mentor instead of Tony Stark." },
+  { from: "yfnsm", to: "yfnsm-s2", thread: "legacy", why: "Season 2 is due 13 Jan 2027." },
+  { from: "daredevil-ba-s2", to: "daredevil-ba-s3", thread: "legacy", why: "The announced final season is due in March 2027." },
 ];
 
 window.MCU.stones = [
@@ -145,8 +160,11 @@ window.MCU.postCredits = [
   { title: "quantumania", tease: "The Council of Kangs gathers, and Loki and Mobius find Victor Timely.", setup: "loki-s2" },
   { title: "gotg3", tease: "The new Guardians team is in action, and a card says 'Star-Lord will return'.", setup: null },
   { title: "the-marvels", tease: "Kamala recruits Kate Bishop. Monica wakes up beside Beast in another universe.", setup: null },
-  { title: "thunderbolts", tease: "The newly named 'New Avengers' squabble about their name. Then a Fantastic Four ship appears.", setup: "fantastic-four" },
-  { title: "fantastic-four", tease: "A short post-credits moment hints at Doctor Doom.", setup: "doomsday" }
+  { title: "thunderbolts", tease: "14 months on, the New Avengers feud with Sam Wilson over the Avengers name. Then a Fantastic Four ship arrives.", setup: "fantastic-four" },
+  { title: "ironheart", tease: "Parker Robbins visits the Stantons' magic shop to ask Zelma for help with magic.", setup: null },
+  { title: "fantastic-four", tease: "Four years later, Sue finds a masked Victor von Doom with baby Franklin. Then H.E.R.B.I.E. switches off a cartoon.", setup: "doomsday" },
+  { title: "brand-new-day", tease: "Ned's Spidey Tracker app picks up a new sighting and glitches as the map zooms out past Earth.", setup: "doomsday" },
+  { title: "visionquest", tease: "Ultron keeps Jocasta's data drive, and Doom arrives at Mount Wundagore to claim Wanda's power.", setup: "doomsday" }
 ];
 
 window.MCU.multiverse = [
@@ -156,5 +174,6 @@ window.MCU.multiverse = [
   { h: "Universes vs branches", p: "Some realities are branches that split off the main timeline. Others are separate universes with their own numbers, such as Earth-616 (the main MCU), Earth-838 (Multiverse of Madness), Earth-10005 (Deadpool's Fox-era world) and Earth-828 (The Fantastic Four: First Steps)." },
   { h: "Incursions", p: "When two universes collide, one can be destroyed. Multiverse of Madness warned about this with the Darkhold and dream-walking, and Clea's post-credits scene shows Strange has started one." },
   { h: "Time travel in Endgame", p: "The Hulk explains that going back in time doesn't change your own future. It creates a new branch. That's why Captain America had to return each Stone to the moment it was taken." },
-  { h: "Loki keeps it together", p: "At the end of Loki season 2, Loki takes the throne at the end of time and holds the branching timelines together like a living tree, so the multiverse can keep growing." }
+  { h: "Loki keeps it together", p: "At the end of Loki season 2, Loki takes the throne at the end of time and holds the branching timelines together like a living tree, so the multiverse can keep growing." },
+  { h: "The multiverse collapses", p: "Credits scenes in 2026 (in Brand New Day's re-release, the Endgame: Encore re-release and VisionQuest) show the TVA detecting incursions between universes while Victor von Doom gathers people who could stop him. Avengers: Doomsday, due 18 December 2026, picks this up." }
 ];

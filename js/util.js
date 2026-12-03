@@ -15,7 +15,7 @@
   U.phaseOf = (id) => (U.titleById[id] ? U.titleById[id].phase : null);
   U.typeLabel = { hero: "Hero", villain: "Villain", anti: "Anti-hero" };
   U.titleType = { film: "Film", series: "Series", special: "Special" };
-  U.statusLabel = { check: "check release status", upcoming: "coming soon" };
+  U.statusLabel = { check: "check release status", upcoming: "unreleased" };
 
   // ---- deterministic colour per id ----
   U.hash = function (s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -55,7 +55,7 @@
   };
 
   U.typePill = (t) => `<span class="pill pill-${t}">${U.typeLabel[t]}</span>`;
-  U.statusChip = (t) => (t.status && t.status !== "released") ? `<span class="status-chip ${t.status}">${U.statusLabel[t.status]}</span>` : "";
+  U.statusChip = (t) => (t.status && t.status !== "released") ? `<span class="status-chip ${t.status}">${U.statusLabel[t.status]}${t.due ? " · due " + U.esc(t.due) : ""}</span>` : "";
   U.titleChip = (id) => { const t = U.title(id); return t ? `<button class="title-chip ph${t.phase}" data-title="${t.id}">${U.esc(t.title)} <small>${t.year}</small></button>` : ""; };
 
   // ---- spoilers ----
